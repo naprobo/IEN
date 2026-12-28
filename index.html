@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IEN · Structure Memory Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#11151a;--panel:#191f26;--line:#2c3843;--muted:#9baab5;--teal:#60ddc6;--text:#eaf0f2;--orange:#f3b66d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:32px 24px}header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:25px}h1{font-size:36px;letter-spacing:-1.4px;margin:0;font-weight:650}h2{font-size:17px;margin:0 0 12px}p{margin:4px 0;color:var(--muted)}.tag{color:var(--teal);font:12px monospace;text-transform:uppercase;letter-spacing:1.4px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.maincard{padding:18px 18px 8px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:14px}.plot{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#12191e}.plot h3{margin:0;padding:11px 13px;font-size:13px;border-bottom:1px solid var(--line);font-weight:600}.plot canvas{display:block;width:100%;height:auto}.plot .caption{padding:8px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.controls{display:flex;flex-direction:column;gap:12px}.formrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.formrow label{color:var(--muted)}input,select,button{font:inherit;color:var(--text);background:#12191e;border:1px solid var(--line);border-radius:7px;padding:9px 11px}input[type=number]{width:85px}select{max-width:170px}button{cursor:pointer;font-weight:600;min-height:39px}button:hover{border-color:var(--teal)}button.primary{background:var(--teal);color:#102622;border-color:var(--teal)}button:disabled{opacity:.5;cursor:not-allowed}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wide{width:100%}.divider{height:1px;background:var(--line);margin:3px 0}.stat{display:flex;align-items:center;justify-content:space-between}.metric{font:600 29px/1.15 system-ui;font-variant-numeric:tabular-nums}.teal{color:var(--teal)}.tiny{font-size:12px;color:var(--muted)}.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.score{padding:14px;border:1px solid var(--line);border-radius:9px}.score strong{display:block;font-size:26px;font-variant-numeric:tabular-nums;margin:4px 0}.score .bar{height:4px;background:var(--line);border-radius:3px;overflow:hidden}.score .bar i{display:block;height:100%;background:#8497a4}.score.learn .bar i{background:var(--teal)}.score.learn strong{color:var(--teal)}.result-note{margin-top:12px;font-size:12px}.foot{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.foot h2{margin-bottom:7px}.foot p{font-size:13px}.legend{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--muted)}.legend i{width:120px;height:5px;border-radius:4px;background:linear-gradient(90deg,#293841,#377e80,#82e9cc)}#status{min-height:22px;color:var(--teal);font-size:12px}.state{border-left:3px solid var(--teal);padding-left:10px}a{color:var(--teal)}@media(max-width:950px){.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr}.controls h2,.controls .state,.controls .divider,.controls #status{grid-column:1/-1}}@media(max-width:600px){main{padding:18px 12px}header{align-items:flex-start;flex-direction:column}h1{font-size:27px}.plots,.foot{grid-template-columns:1fr}.scores{grid-template-columns:1fr 1fr}.controls{display:flex}}
+</style></head>
+<body><main>
+<header><div><div class="tag">Information Erosion Network</div><h1>结构记忆实验室</h1><p>同一份介质，能否因历史反馈而改变未来信号的出口？</p></div><div class="tiny">最小验证 · 01</div></header>
+<div class="layout">
+<section class="card maincard"><h2>介质对照</h2><div class="plots">
+<div class="plot"><h3>初始结构 · 固定基线</h3><canvas id="initial" width="440" height="410"></canvas><div class="caption">保持原始通导权重，不参与训练</div></div>
+<div class="plot"><h3>当前结构 · 经验侵蚀</h3><canvas id="current" width="440" height="410"></canvas><div class="caption">白线代表最近一次实际传播路径</div></div></div>
+<div class="legend"><span>低通导</span><i></i><span>高通导</span><span>· 固定色阶 0.08–4.00</span></div>
+<div class="scores">
+<div class="score"><div class="tiny">初始结构</div><strong id="baseScore">—</strong><div class="bar"><i id="baseBar"></i></div></div>
+<div class="score learn"><div class="tiny">冻结当前结构</div><strong id="learnScore">—</strong><div class="bar"><i id="learnBar"></i></div></div>
+<div class="score"><div class="tiny">打乱结构</div><strong id="shuffleScore">—</strong><div class="bar"><i id="shuffleBar"></i></div></div>
+<div class="score"><div class="tiny">仅流量强化对照</div><strong id="flowScore">—</strong><div class="bar"><i id="flowBar"></i></div></div></div>
+<p class="result-note">每个条件使用相同的 400 个冻结探测（A/B 各 200），不更新介质。打乱对照保留权重分布而破坏位置关系。</p></section>
+<aside class="card controls"><h2>实验控制</h2><div class="state"><div class="tiny">已训练刺激次数</div><div id="episodes" class="metric">0</div></div>
+<div class="formrow"><label for="seed">随机种子</label><input id="seed" type="number" min="1" max="99999" value="42"></div>
+<div class="formrow"><label for="mapping">环境反馈映射</label><select id="mapping"><option value="0">A→左，B→右</option><option value="1">A→右，B→左</option></select></div>
+<div class="formrow"><label for="mode">学习机制</label><select id="mode"><option value="value">损害 / 改善反馈</option><option value="flow">仅流量强化</option><option value="fixed">禁止结构变化</option></select></div>
+<div class="divider"></div><div class="buttons"><button id="step">训练 1 次</button><button id="batch">训练 100 次</button><button id="run" class="primary">连续训练</button><button id="reset">重新初始化</button></div>
+<div class="buttons"><button id="probeA">冻结探测 A</button><button id="probeB">冻结探测 B</button></div>
+<button id="evaluate" class="wide">执行冻结对照试验</button>
+<button id="restore" class="wide">恢复初始结构</button>
+<button id="save" class="wide">导出实验 JSON</button>
+<div class="divider"></div><div class="stat"><span class="tiny">最近输出</span><span id="last">—</span></div><div class="stat"><span class="tiny">最近 100 次训练正确率</span><span id="rolling">—</span></div><div id="status" aria-live="polite"></div>
+</aside></div>
+<div class="foot"><section class="card"><h2>实验约束</h2><p>介质只接收入口信号，按局部权重随机传导。外部环境在出口产生 +1 / −1 反馈，介质只修改本次流过的边，不接收正确答案或目标出口。探测时锁定结构。总候选边有限，每条通导有上下界。</p></section><section class="card"><h2>如何解释结果</h2><p>若冻结后的当前结构在相同刺激下表现更好，而重置或随机打乱后该优势消失，则支持结构包含有用经验。该实验仅验证二分类的路径记忆，不证明认知、泛化或自动驾驶能力。<a href="README.md">实验规范</a>。</p></section></div>
+</main><script src="engine.js"></script><script>
+'use strict';
+const {W,H,Medium,rng,shuffle,target,train,evaluate}=IEN,$=id=>document.getElementById(id);
+let initial,medium,flux,random,fluxRandom,base,seed,swap,mode,episodes=0,history=[],last=null,timer=null,scores=null;
+function init(){stop();seed=Math.max(1,Math.min(99999,Math.trunc(Number($('seed').value)||42)));$('seed').value=seed;swap=$('mapping').value==='1';mode=$('mode').value;
+initial=new Medium(seed);medium=new Medium(0,initial.snapshot());flux=new Medium(0,initial.snapshot());random=rng(seed+3000);fluxRandom=rng(seed+3000);episodes=0;history=[];last=null;scores=null;renderScores();draw();status('初始化完成。选择训练或冻结探测。');}
+function color(v){let t=Math.max(0,Math.min(1,(v-.08)/3.92));return 'rgb('+Math.round(36+94*t)+','+Math.round(49+184*t)+','+Math.round(57+147*t)+')';}
+function drawCanvas(canvas,m,trace){const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#12191e';ctx.fillRect(0,0,w,h);const margin=26,top=34,bottom=40,dx=(w-2*margin)/(W-1),dy=(h-top-bottom)/(H-1);
+const px=i=>margin+(i%W)*dx,py=i=>top+Math.floor(i/W)*dy;
+for(let i=0;i<m.edges.length;i++){const e=m.edges[i],v=m.weights[i];ctx.strokeStyle=color(v);ctx.lineWidth=.4+v*.47;ctx.beginPath();ctx.moveTo(px(e.from),py(e.from));ctx.lineTo(px(e.to),py(e.to));ctx.stroke();}
+if(trace){ctx.strokeStyle='#f4fcff';ctx.lineWidth=2.2;ctx.beginPath();trace.nodes.forEach((n,i)=>i?ctx.lineTo(px(n),py(n)):ctx.moveTo(px(n),py(n)));ctx.stroke();}
+ctx.font='13px system-ui';ctx.textAlign='center';for(const [x,name] of [[10,'A'],[13,'B']]){ctx.fillStyle='#60ddc6';ctx.beginPath();ctx.arc(px(x),top,4,0,Math.PI*2);ctx.fill();ctx.fillText(name,px(x),20);}
+ctx.fillStyle='#253942';ctx.fillRect(margin-6,h-30,(W/2-1)*dx+12,22);ctx.fillRect(px(W/2)-6,h-30,(W/2-1)*dx+12,22);ctx.fillStyle='#9eb0bc';ctx.fillText('出口 L',w*.27,h-14);ctx.fillText('出口 R',w*.73,h-14);}
+function draw(){drawCanvas($('initial'),initial,null);drawCanvas($('current'),medium,last);$('episodes').textContent=episodes;$('rolling').textContent=history.length?(100*history.reduce((a,b)=>a+b,0)/history.length).toFixed(1)+'%':'—';$('last').textContent=last?(last.port?'B':'A')+' → '+(last.output?'R':'L')+(last.hit?' ✓':' ×'):'—';}
+function status(s){$('status').textContent=s}
+function renderScores(){for(const [id,k] of [['base','before'],['learn','after'],['shuffle','shuffled'],['flow','flow']]){const v=scores?.[k];$(id+'Score').textContent=v===undefined?'—':(100*v).toFixed(1)+'%';$(id+'Bar').style.width=v===undefined?'0%':(100*v)+'%';}}
+function trainN(n){for(let i=0;i<n;i++){const a=train(medium,1,random,swap,mode);train(flux,1,fluxRandom,swap,'flow');last=a.last;history.push(a.wins);if(history.length>100)history.shift();episodes++;}scores=null;renderScores();draw();status('最近训练已完成，冻结对照结果需重新测量。')}
+function stop(){if(timer!==null){clearInterval(timer);timer=null;}$('run').textContent='连续训练';}
+function probe(p){stop();last=medium.probe(p,rng(seed+50000+episodes*3+p));last={...last,port:p,hit:last.output===target(p,swap)};draw();status('冻结探测，不修改结构。');}
+function test(){stop();const testSeed=seed+10000,weights=medium.snapshot();scores={before:evaluate(initial,testSeed,swap).accuracy,after:evaluate(new Medium(0,weights),testSeed,swap).accuracy,shuffled:evaluate(new Medium(0,shuffle(weights,seed+9000)),testSeed,swap).accuracy,flow:evaluate(flux,testSeed,swap).accuracy};renderScores();status('对照已完成；当前权重保持不变。');}
+$('step').onclick=()=>{stop();trainN(1)};$('batch').onclick=()=>{stop();trainN(100)};$('run').onclick=()=>{if(timer!==null){stop();status('已暂停');return;}timer=setInterval(()=>trainN(25),90);$('run').textContent='暂停训练';};$('reset').onclick=init;
+$('probeA').onclick=()=>probe(0);$('probeB').onclick=()=>probe(1);$('evaluate').onclick=test;
+$('restore').onclick=()=>{stop();medium=new Medium(0,initial.snapshot());last=null;scores=null;renderScores();draw();status('已恢复初始权重，训练次数仅保留作历史记录。')};
+for(const id of ['seed','mapping','mode'])$(id).onchange=init;
+$('save').onclick=()=>{stop();const payload={schema:1,seed,swap,mode,episodes,scores,weights:medium.snapshot(),initial:initial.snapshot(),flow:flux.snapshot()};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='IEN-experiment.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);status('已导出实验 JSON。')};init();
+</script></body></html>
