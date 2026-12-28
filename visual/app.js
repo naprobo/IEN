@@ -1,27 +1,28 @@
 'use strict';
-const {N,MIN,MAX,Medium,coords,id,rng,pattern,shuffle,evaluate}=IEN3,$=id=>document.getElementById(id);
-let initial,medium,random,seed,frames=0,last=null,lastFeedback=false,lastChange=0,timer=null,stream=null,camEpoch=0,history=[],sourcePixels=new Float32Array(N*N),batching=false;
+const {N,MIN,MAX,Medium,coords,id,rng,pattern,shuffleMedium,evaluate}=IEN3,$=id=>document.getElementById(id);
+let initial,medium,random,seed,frames=0,last=null,lastFeedback=false,lastChange=0,timer=null,stream=null,camEpoch=0,history=[],sourcePixels=new Float32Array(200*200),batching=false;
 const pct=n=>(100*n).toFixed(1)+'%', status=s=>$('status').textContent=s;
-function kinds(){return $('sourceMode').value==='shapes'?['circle','triangle']:['barA','barB']}
+const resolution=()=>Number($('resolution').value)||200, packets=()=>Number($('packets').value)||1024;
+function kinds(){return $('sourceMode').value==='faces'?['smile','frown']:$('sourceMode').value==='shapes'?['circle','triangle']:['barA','barB']}
 function stop(){if(timer!==null){clearInterval(timer);timer=null}$('run').textContent='连续运行'}
 function closeCamera(){camEpoch++;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').srcObject=null;$('camera').textContent='启用摄像头'}
-function reset(){stop();seed=Math.max(1,Math.min(999999,Math.floor(Number($('seed').value)||42)));$('seed').value=seed;initial=new Medium(seed);medium=new Medium(0,initial.snapshot());random=rng(seed+3000);frames=0;last=null;lastFeedback=false;lastChange=0;history=[];$('results').dataset.measured='no';$('results').dataset.stale='no';$('evalStatus').textContent='';$('feedback').textContent='未反馈';$('results').innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--muted)">尚未评估</td></tr>';preview();render();status('介质已初始化，选择输入并处理一帧。')}
-function synthetic(){const pick=$('pattern').value;if(pick==='blank')return {pixels:new Float32Array(N*N),target:-1};const k=pick==='alternate'?frames%2:Number(pick);let p=pattern(kinds()[k]);if($('invert').checked)p=Float32Array.from(p,x=>1-x);return {pixels:p,target:k^Number($('mapping').value)}}
+function reset(){stop();seed=Math.max(1,Math.min(999999,Math.floor(Number($('seed').value)||42)));$('seed').value=seed;const R=resolution();initial=new Medium(seed,null,R);medium=new Medium(0,initial.snapshot(),R);$('pixels').width=$('pixels').height=R;$('pixelTitle').textContent=R+' × '+R+' 灰度';$('structureTitle').textContent='三维介质 · '+R+' × '+R+' 输入';$('structureDescription').textContent=[...medium.layers.map(l=>l.side+'²'),'16³ 核心'].join(' → ')+' · '+medium.out.length.toLocaleString()+' 单元 / '+medium.edges.length.toLocaleString()+' 候选通道';random=rng(seed+3000);frames=0;last=null;lastFeedback=false;lastChange=0;history=[];$('results').dataset.measured='no';$('results').dataset.stale='no';$('evalStatus').textContent='';$('feedback').textContent='未反馈';$('results').innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--muted)">尚未评估</td></tr>';preview();render();status('介质已初始化，选择输入并处理一帧。')}
+function synthetic(){const pick=$('pattern').value;if(pick==='blank')return {pixels:new Float32Array(resolution()**2),target:-1};const k=pick==='alternate'?frames%2:Number(pick);let p=pattern(kinds()[k],0,0,resolution());if($('invert').checked)p=Float32Array.from(p,x=>1-x);return {pixels:p,target:k^Number($('mapping').value)}}
 function readInput(){
  if($('sourceMode').value!=='camera')return synthetic();
  const v=$('video');if(!stream||v.readyState<2||!v.videoWidth)return null;
  const canvas=$('source'),ctx=canvas.getContext('2d');const size=Math.min(v.videoWidth,v.videoHeight),sx=(v.videoWidth-size)/2,sy=(v.videoHeight-size)/2;
  ctx.drawImage(v,sx,sy,size,size,0,0,canvas.width,canvas.height);
- const small=$('pixels').getContext('2d',{willReadFrequently:true});small.drawImage(canvas,0,0,N,N);
- const data=small.getImageData(0,0,N,N).data,p=new Float32Array(N*N);
+ const small=$('pixels').getContext('2d',{willReadFrequently:true});const R=resolution();small.drawImage(v,sx,sy,size,size,0,0,R,R);
+ const data=small.getImageData(0,0,R,R).data,p=new Float32Array(R*R);
  for(let i=0;i<p.length;i++){const b=(.2126*data[i*4]+.7152*data[i*4+1]+.0722*data[i*4+2])/255;p[i]=$('invert').checked?1-b:b}
  return {pixels:p,target:-1};
 }
-function drawPixels(p){sourcePixels=p;const ctx=$('pixels').getContext('2d'),image=ctx.createImageData(N,N);for(let i=0;i<p.length;i++){const x=Math.round(p[i]*255);image.data.set([x,x,x,255],i*4)}ctx.putImageData(image,0,0);if($('sourceMode').value!=='camera'){const c=$('source').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage($('pixels'),0,0,160,160)}}
-function preview(){const input=readInput();if(input)drawPixels(input.pixels);else{const c=$('source').getContext('2d');c.fillStyle='#10191e';c.fillRect(0,0,160,160);drawPixels(new Float32Array(N*N))}}
+function drawPixels(p){sourcePixels=p;const ctx=$('pixels').getContext('2d'),image=ctx.createImageData(resolution(),resolution());for(let i=0;i<p.length;i++){const x=Math.round(p[i]*255),j=i*4;image.data[j]=image.data[j+1]=image.data[j+2]=x;image.data[j+3]=255}ctx.putImageData(image,0,0);if($('sourceMode').value!=='camera'){const c=$('source').getContext('2d');c.imageSmoothingEnabled=false;c.drawImage($('pixels'),0,0,$('source').width,$('source').height)}}
+function preview(){const input=readInput();if(input)drawPixels(input.pixels);else{const c=$('source').getContext('2d');c.fillStyle='#10191e';c.fillRect(0,0,$('source').width,$('source').height);drawPixels(new Float32Array(resolution()**2))}}
 function doFrame(renderNow=true){
  const input=readInput();if(!input){stop();status('请先开启摄像头并等待视频准备。');return false}
- const f=medium.frame(input.pixels,random);last=f;frames++;lastFeedback=false;lastChange=0;
+ const f=medium.frame(input.pixels,random,packets());last=f;frames++;lastFeedback=false;lastChange=0;
  const fb=$('feedbackMode').value,mode=$('learnMode').value;
  const target=fb==='A'?0:fb==='B'?1:fb==='auto'?input.target:-1;
  let message='冻结观察';
@@ -40,6 +41,7 @@ function manual(sign){
  const u=medium.update(last,p=>p.exit===last.output?sign:0);lastChange=u.change;lastFeedback=true;history[history.length-1].change=lastChange;history[history.length-1].manual=sign;if($('results').dataset.measured==='yes'){$('results').dataset.stale='yes';$('evalStatus').textContent='介质已变化，请重新评估。'};$('feedback').textContent=sign>0?'人工强化':'人工阻断';render();status('已修改产生该出口的活动路径。')
 }
 function render(){
+ $('packetsLabel').textContent=packets().toLocaleString();
  $('frames').textContent=frames;$('output').textContent=last?(last.output===0?'A':last.output===1?'B':'无'):'—';$('length').textContent=last?last.meanLength.toFixed(1):'—';$('change').textContent=lastChange.toFixed(2);
  const counts=last?.counts||[0,0,0],sum=counts.reduce((a,b)=>a+b,0);
  for(const [key,n] of [['A',counts[1]],['B',counts[2]],['None',counts[0]]]){$('bar'+key).style.width=sum?pct(n/sum):'0%';$('n'+key).textContent=(key==='None'?'未输出':key)+' '+(last?n+' / '+sum:'—')}
@@ -54,7 +56,7 @@ function drawCube(){
  function line(a,b,color,width=1){const A=project(a),B=project(b);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}
  function label(a,s,col){const p=project(a);ctx.fillStyle=col;ctx.font='14px system-ui';ctx.textAlign='center';ctx.fillText(s,p[0],p[1])}
  const segments=[];
- for(let i=0;i<medium.edges.length;i++){
+ for(let i=0;i<medium.coreEdgeCount;i++){
   const e=medium.edges[i],a=coords(e.from);if(a[1]>slice)continue;
   const b=e.exit<0?coords(e.to):[a[0],a[1],e.exit===0?-1:16];if(b[1]>slice)continue;
   const ww=view==='initial'?initial.weights[i]:medium.weights[i],d=medium.weights[i]-initial.weights[i];
@@ -68,23 +70,26 @@ function drawCube(){
  for(const e of segments.sort((a,b)=>a.z-b.z))line(e.a,e.b,e.c,e.width);
  for(const y of [0,slice]){for(const z of [0,15])line([0,y,z],[15,y,z],z===0?'#61dfc1':'#70aaff',1.2);for(const x of [0,15])line([x,y,0],[x,y,15],'#738a98')}
  for(const x of [0,15])for(const z of [0,15])line([x,0,z],[x,slice,z],z===0?'#61dfc1':'#70aaff');
- for(let z=0;z<N;z+=3)for(let x=0;x<N;x+=3){const a=project([x,0,z]),val=sourcePixels[z*N+x];ctx.fillStyle='rgba(237,245,249,'+(.09+.85*val)+')';ctx.beginPath();ctx.arc(a[0],a[1],1.5+2*val,0,Math.PI*2);ctx.fill()}
+ const R=resolution(),top=medium.layers[0]?.depth||0;
+ for(const layer of medium.layers){const y=layer.depth;for(const z of [0,15])line([0,y,z],[15,y,z],'rgba(142,182,199,.4)');for(const x of [0,15])line([x,y,0],[x,y,15],'rgba(142,182,199,.4)');label([16,y,0],layer.side+'²','#a7b8c2')}
+ const step=Math.max(1,Math.ceil(R/32));
+ for(let z=0;z<R;z+=step)for(let x=0;x<R;x+=step){const a=project([(x+.5)*N/R-.5,top,(z+.5)*N/R-.5]),val=sourcePixels[z*R+x]||0;ctx.fillStyle='rgba(237,245,249,'+(.09+.85*val)+')';ctx.beginPath();ctx.arc(a[0],a[1],1.5+2*val,0,Math.PI*2);ctx.fill()}
  if(last&&$('traces').checked&&view!=='initial'){
   const sorted=[...last.paths.filter(p=>p.exit>=0).slice(0,10),...last.paths.filter(p=>p.exit<0).slice(0,5)];
-  for(const p of sorted){const col=p.exit===0?'rgba(155,255,226,.88)':p.exit===1?'rgba(160,195,255,.88)':'rgba(242,184,119,.36)';for(const i of p.edges){const e=medium.edges[i],a=coords(e.from),b=e.exit<0?coords(e.to):[a[0],a[1],e.exit===0?-1:16];if(a[1]<=slice&&b[1]<=slice)line(a,b,col,1.9)}}
+  for(const p of sorted){const col=p.exit===0?'rgba(155,255,226,.88)':p.exit===1?'rgba(160,195,255,.88)':'rgba(242,184,119,.36)';for(const i of p.edges){const e=medium.edges[i],a=medium.position(e.from),b=e.exit<0?medium.position(e.to):[a[0],a[1],e.exit===0?-1:16];if(a[1]<=slice&&b[1]<=slice)line(a,b,col,1.9)}}
  }
- label([7.5,-1.4,7.5],'输入面','#ebf5f7');label([7.5,slice*.5,-2],'A','#61dfc1');label([7.5,slice*.5,17],'B','#70aaff');if(slice===15)label([7.5,16,7.5],'封闭底部','#a7b8c2');
+ label([7.5,top-1.4,7.5],'输入面','#ebf5f7');label([7.5,slice*.5,-2],'A','#61dfc1');label([7.5,slice*.5,17],'B','#70aaff');if(slice===15)label([7.5,16,7.5],'封闭底部','#a7b8c2');
 }
 function comparison(){
- stop();const ks=kinds();if(Number($('mapping').value))ks.reverse();const mseed=seed+10000;
- const rows=[['初始',initial],['训练后（冻结）',medium],['打乱位置',new Medium(0,shuffle(medium.snapshot(),seed+9000))]];
- $('results').innerHTML=rows.map(([name,m])=>{const v=evaluate(m,mseed,ks,120);return '<tr><td>'+name+'</td><td>'+pct(v.accuracy)+'</td><td>'+pct(v.packetAccuracy)+'</td><td>'+pct(1-v.escape)+'</td><td>'+v.length.toFixed(1)+'</td></tr>'}).join('');$('results').dataset.measured='yes';$('results').dataset.stale='no';$('evalStatus').textContent='评估快照 · 第 '+frames+' 帧';status('冻结评估完成，未修改结构。');
+ stop();const ks=$('sourceMode').value==='camera'?['smile','frown']:kinds();if(Number($('mapping').value))ks.reverse();const mseed=seed+10000;
+ const rows=[['初始',initial],['训练后（冻结）',medium],['打乱位置',shuffleMedium(medium,seed+9000)]];
+ $('results').innerHTML=rows.map(([name,m])=>{const v=evaluate(m,mseed,ks,120,packets());return '<tr><td>'+name+'</td><td>'+pct(v.accuracy)+'</td><td>'+pct(v.packetAccuracy)+'</td><td>'+pct(1-v.escape)+'</td><td>'+v.length.toFixed(1)+'</td></tr>'}).join('');$('results').dataset.measured='yes';$('results').dataset.stale='no';$('evalStatus').textContent='评估快照 · 第 '+frames+' 帧 · '+ks.join(' / ');status('冻结评估完成，未修改结构。');
 }
 $('camera').onclick=async()=>{
  if(stream){stop();closeCamera();preview();render();status('摄像头已关闭。');return}
  if(!navigator.mediaDevices?.getUserMedia){status('当前环境不支持摄像头，请使用 HTTPS 浏览器。');return}
  const token=++camEpoch;$('camera').disabled=true;
- try{const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:320},height:{ideal:240},facingMode:{ideal:'environment'}},audio:false});if(token!==camEpoch||$('sourceMode').value!=='camera'){s.getTracks().forEach(t=>t.stop());return}stream=s;$('video').srcObject=s;await $('video').play();if(token!==camEpoch)return;$('camera').textContent='关闭摄像头';preview();render();status('摄像头已开启，处理帧才产生信号。')}
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:{ideal:'environment'}},audio:false});if(token!==camEpoch||$('sourceMode').value!=='camera'){s.getTracks().forEach(t=>t.stop());return}stream=s;$('video').srcObject=s;await $('video').play();if(token!==camEpoch)return;$('camera').textContent='关闭摄像头';preview();render();status('摄像头已开启，处理帧才产生信号。')}
  catch(e){if(token===camEpoch){closeCamera();status('无法访问摄像头：'+e.name+'。请检查浏览器权限或切换合成输入。')}}finally{$('camera').disabled=$('sourceMode').value!=='camera'}
 };
 $('sourceMode').onchange=()=>{stop();closeCamera();const cam=$('sourceMode').value==='camera';$('camera').disabled=!cam;$('pattern').disabled=$('mapping').disabled=$('batch').disabled=cam;if(cam&&$('feedbackMode').value==='auto')$('feedbackMode').value='none';$('feedbackMode').options[1].disabled=cam;if($('results').dataset.measured==='yes')$('evalStatus').textContent='输入来源已改变，请重新评估。';preview();render();status(cam?'点击启用摄像头。':'已选择合成输入，介质保持不变。')};
@@ -94,10 +99,12 @@ $('run').onclick=()=>{if(timer!==null){stop();status('已暂停。');return}if(!
 $('batch').onclick=async()=>{if(batching||$('sourceMode').value==='camera')return;stop();batching=true;const controls=Array.from(document.querySelectorAll('button,select,input'));const previous=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);status('运行 200 帧…');try{for(let i=0;i<200;i++){doFrame(i%20===19);if(i%20===19)await new Promise(r=>setTimeout(r,0))}status('已完成 200 帧。')}finally{controls.forEach((c,i)=>c.disabled=previous[i]);batching=false;render()}};
 $('reward').onclick=()=>manual(1);$('punish').onclick=()=>manual(-1);$('neutral').onclick=()=>{stop();if(!last){status('请先处理一帧。');return}if(lastFeedback){status('此帧已反馈，不能撤销。');return}lastFeedback=true;$('feedback').textContent='无反馈';render();status('保留现有权重，不修改结构。')};
 $('reset').onclick=reset;$('evaluate').onclick=comparison;
+$('resolution').onchange=()=>{ $('packets').value=resolution()===16?'128':resolution()===64?'512':'1024';reset();status('分辨率已改变，介质已重新初始化。')};
+$('packets').onchange=()=>{stop();if($('results').dataset.measured==='yes')$('evalStatus').textContent='信号包数已改变，请重新评估。';render()};
 for(const k of ['pattern','invert'])$(k).onchange=()=>{stop();preview();render()};
 for(const k of ['mapping','feedbackMode','learnMode'])$(k).onchange=()=>{stop();if(k==='mapping'&&$('results').dataset.measured==='yes')$('evalStatus').textContent='映射已改变，请重新评估。';render()};
 for(const k of ['yaw','pitch','zoom','slice','view','traces'])$(k).oninput=render;
 $('viewReset').onclick=()=>{$('yaw').value=-35;$('pitch').value=27;$('zoom').value=100;$('slice').value=15;render()};
 let dragging=null;$('cube').onpointerdown=e=>{dragging=[e.clientX,e.clientY];$('cube').setPointerCapture(e.pointerId)};$('cube').onpointermove=e=>{if(!dragging)return;$('yaw').value=((Number($('yaw').value)+(e.clientX-dragging[0])*.5+540)%360)-180;$('pitch').value=Math.max(-5,Math.min(75,Number($('pitch').value)+(e.clientY-dragging[1])*.3));dragging=[e.clientX,e.clientY];render()};$('cube').onpointerup=$('cube').onpointercancel=()=>dragging=null;
-$('export').onclick=()=>{stop();const data={schema:1,seed,frames,weights:medium.snapshot(),initial:initial.snapshot(),history,notes:'Raw camera pixels and video are not exported.'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='IEN-3D-experiment.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);status('已导出介质及统计；不包含原始画面。')};
+$('export').onclick=()=>{stop();const data={schema:2,seed,frames,resolution:resolution(),packets:packets(),inputLayers:medium.layers.map(l=>l.side),weights:medium.snapshot(),initial:initial.snapshot(),history,notes:'Raw camera pixels and video are not exported.'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='IEN-3D-experiment.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);status('已导出介质及统计；不包含原始画面。')};
 window.addEventListener('pagehide',()=>{stop();closeCamera()});reset();
