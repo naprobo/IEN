@@ -1,0 +1,626 @@
+{
+  "checks": "passed",
+  "inputs": "static unshifted circle and triangle; frozen raw image expectation",
+  "resolution": 16,
+  "packets": 128,
+  "feedbackStrength": 3,
+  "step": 0.2,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "groups": [
+    {
+      "adaptive": false,
+      "regime": "single",
+      "summary": {
+        "entropy": {
+          "before": 0.998117,
+          "after": 0.993328
+        },
+        "agreement": {
+          "before": 0.203961,
+          "after": 0.206908
+        },
+        "correctMass": {
+          "before": 0.10162,
+          "after": 0.229247
+        },
+        "wrongMass": {
+          "before": 0.060356,
+          "after": 0.044389
+        },
+        "unrouted": {
+          "before": 0.838024,
+          "after": 0.726364
+        }
+      },
+      "details": [
+        {
+          "seed": 42,
+          "kind": "circle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.998123480497009,
+              "agreement": 0.2034985992562161,
+              "correctMass": 0.07316698042260864,
+              "wrongMass": 0.07283793258280268,
+              "unrouted": 0.8539950869945939
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9941248324934777,
+              "agreement": 0.20601669454050334,
+              "correctMass": 0.17199750674282752,
+              "wrongMass": 0.05192528043855946,
+              "unrouted": 0.7760772128185954
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "kind": "triangle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9981149053776585,
+              "agreement": 0.20451220381597868,
+              "correctMass": 0.1291495191510336,
+              "wrongMass": 0.04795485006010427,
+              "unrouted": 0.8228956307888486
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9927144627862943,
+              "agreement": 0.20783567651387566,
+              "correctMass": 0.28499695170973843,
+              "wrongMass": 0.03701625960812884,
+              "unrouted": 0.6779867886821321
+            }
+          ]
+        },
+        {
+          "seed": 43,
+          "kind": "circle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9980969963044997,
+              "agreement": 0.2034770207201886,
+              "correctMass": 0.07361424536186816,
+              "wrongMass": 0.07227234745024043,
+              "unrouted": 0.8541134071878899
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9939440747042176,
+              "agreement": 0.20608165382503027,
+              "correctMass": 0.17291238072249399,
+              "wrongMass": 0.05178169906813437,
+              "unrouted": 0.7753059202093776
+            }
+          ]
+        },
+        {
+          "seed": 43,
+          "kind": "triangle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9981002842777695,
+              "agreement": 0.20445871278321534,
+              "correctMass": 0.1297604083807458,
+              "wrongMass": 0.048299137106398785,
+              "unrouted": 0.8219404545128582
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9925677181868692,
+              "agreement": 0.2077506841802197,
+              "correctMass": 0.2862796486956567,
+              "wrongMass": 0.036579783720647324,
+              "unrouted": 0.6771405675836922
+            }
+          ]
+        },
+        {
+          "seed": 44,
+          "kind": "circle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.998134752577884,
+              "agreement": 0.20342024624819596,
+              "correctMass": 0.07299800881759465,
+              "wrongMass": 0.07294705128682544,
+              "unrouted": 0.8540549398955798
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9939439820542926,
+              "agreement": 0.2060370089190156,
+              "correctMass": 0.17377382945278036,
+              "wrongMass": 0.05227328959783904,
+              "unrouted": 0.7739528809493847
+            }
+          ]
+        },
+        {
+          "seed": 44,
+          "kind": "triangle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9981299548365449,
+              "agreement": 0.20439786781024813,
+              "correctMass": 0.1310283978720108,
+              "wrongMass": 0.047825617258280835,
+              "unrouted": 0.8211459848697138
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9926731453963988,
+              "agreement": 0.2077272743208201,
+              "correctMass": 0.2855215259866699,
+              "wrongMass": 0.036757592500202135,
+              "unrouted": 0.6777208815131337
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "adaptive": false,
+      "regime": "alternating",
+      "summary": {
+        "entropy": {
+          "before": 0.998117,
+          "after": 0.994715
+        },
+        "agreement": {
+          "before": 0.203961,
+          "after": 0.206119
+        },
+        "correctMass": {
+          "before": 0.10162,
+          "after": 0.157825
+        },
+        "wrongMass": {
+          "before": 0.060356,
+          "after": 0.096817
+        },
+        "unrouted": {
+          "before": 0.838024,
+          "after": 0.745357
+        }
+      },
+      "details": [
+        {
+          "seed": 42,
+          "kind": "both",
+          "seconds": 200,
+          "before": [
+            {
+              "entropy": 0.998123480497009,
+              "agreement": 0.2034985992562161,
+              "correctMass": 0.07316698042260864,
+              "wrongMass": 0.07283793258280268,
+              "unrouted": 0.8539950869945939
+            },
+            {
+              "entropy": 0.9981149053776585,
+              "agreement": 0.20451220381597868,
+              "correctMass": 0.1291495191510336,
+              "wrongMass": 0.04795485006010427,
+              "unrouted": 0.8228956307888486
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9944431325272954,
+              "agreement": 0.20584394727526528,
+              "correctMass": 0.12312728042218475,
+              "wrongMass": 0.11747072053870698,
+              "unrouted": 0.7594019990391051
+            },
+            {
+              "entropy": 0.9946244636625119,
+              "agreement": 0.20669444942917387,
+              "correctMass": 0.19794515793795528,
+              "wrongMass": 0.07931812916901099,
+              "unrouted": 0.7227367128930284
+            }
+          ]
+        },
+        {
+          "seed": 43,
+          "kind": "both",
+          "seconds": 200,
+          "before": [
+            {
+              "entropy": 0.9980969963044997,
+              "agreement": 0.2034770207201886,
+              "correctMass": 0.07361424536186816,
+              "wrongMass": 0.07227234745024043,
+              "unrouted": 0.8541134071878899
+            },
+            {
+              "entropy": 0.9981002842777695,
+              "agreement": 0.20445871278321534,
+              "correctMass": 0.1297604083807458,
+              "wrongMass": 0.048299137106398785,
+              "unrouted": 0.8219404545128582
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.994734176675305,
+              "agreement": 0.20561099453416418,
+              "correctMass": 0.11870315738082915,
+              "wrongMass": 0.11737480890628253,
+              "unrouted": 0.7639220337128838
+            },
+            {
+              "entropy": 0.9948276066829441,
+              "agreement": 0.20651263916050988,
+              "correctMass": 0.19580178802380754,
+              "wrongMass": 0.0762218034404734,
+              "unrouted": 0.7279764085357243
+            }
+          ]
+        },
+        {
+          "seed": 44,
+          "kind": "both",
+          "seconds": 200,
+          "before": [
+            {
+              "entropy": 0.998134752577884,
+              "agreement": 0.20342024624819596,
+              "correctMass": 0.07299800881759465,
+              "wrongMass": 0.07294705128682544,
+              "unrouted": 0.8540549398955798
+            },
+            {
+              "entropy": 0.9981299548365449,
+              "agreement": 0.20439786781024813,
+              "correctMass": 0.1310283978720108,
+              "wrongMass": 0.047825617258280835,
+              "unrouted": 0.8211459848697138
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9948114125781762,
+              "agreement": 0.2055284075205265,
+              "correctMass": 0.12041529163762911,
+              "wrongMass": 0.1113829080830175,
+              "unrouted": 0.7682018002793524
+            },
+            {
+              "entropy": 0.9948510795747215,
+              "agreement": 0.2065205672590262,
+              "correctMass": 0.19095818159317912,
+              "wrongMass": 0.07913578263054548,
+              "unrouted": 0.7299060357762767
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "adaptive": true,
+      "regime": "single",
+      "summary": {
+        "entropy": {
+          "before": 0.997527,
+          "after": 0.634425
+        },
+        "agreement": {
+          "before": 0.204348,
+          "after": 0.493027
+        },
+        "correctMass": {
+          "before": 0.101709,
+          "after": 0.684577
+        },
+        "wrongMass": {
+          "before": 0.060473,
+          "after": 0.002562
+        },
+        "unrouted": {
+          "before": 0.837818,
+          "after": 0.312861
+        }
+      },
+      "details": [
+        {
+          "seed": 42,
+          "kind": "circle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9975398876138679,
+              "agreement": 0.2038861035791711,
+              "correctMass": 0.07359640822706975,
+              "wrongMass": 0.07289276569138589,
+              "unrouted": 0.853510826081541
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.6168262715735359,
+              "agreement": 0.5073890143090666,
+              "correctMass": 0.6614127411661225,
+              "wrongMass": 0.00044938786280372076,
+              "unrouted": 0.338137870971069
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "kind": "triangle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9975257189168877,
+              "agreement": 0.2049079651689535,
+              "correctMass": 0.12900601649835744,
+              "wrongMass": 0.04827941520320506,
+              "unrouted": 0.8227145682984356
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.687803903404818,
+              "agreement": 0.45059457734764535,
+              "correctMass": 0.6779414403829611,
+              "wrongMass": 0.003992887115936515,
+              "unrouted": 0.3180656725011087
+            }
+          ]
+        },
+        {
+          "seed": 43,
+          "kind": "circle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9975025786726303,
+              "agreement": 0.20386374223844886,
+              "correctMass": 0.07386671736293637,
+              "wrongMass": 0.07235680335548071,
+              "unrouted": 0.8537764792815754
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.5985367294845129,
+              "agreement": 0.5217369901894344,
+              "correctMass": 0.6622415852360305,
+              "wrongMass": 0.0031729192312012545,
+              "unrouted": 0.3345854955327619
+            }
+          ]
+        },
+        {
+          "seed": 43,
+          "kind": "triangle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9974967729754651,
+              "agreement": 0.20485353878069965,
+              "correctMass": 0.12976553531276766,
+              "wrongMass": 0.048512991453656465,
+              "unrouted": 0.8217214732335822
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.6149771664181705,
+              "agreement": 0.5091025813505428,
+              "correctMass": 0.7325880273946976,
+              "wrongMass": 0.0008258644915164885,
+              "unrouted": 0.2665861081137877
+            }
+          ]
+        },
+        {
+          "seed": 44,
+          "kind": "circle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9975540390801172,
+              "agreement": 0.20379736638854762,
+              "correctMass": 0.07287567636610753,
+              "wrongMass": 0.07303179848547701,
+              "unrouted": 0.8540925251484118
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.6647022728720902,
+              "agreement": 0.4673716165245185,
+              "correctMass": 0.6436048709836347,
+              "wrongMass": 0.0034719540544183585,
+              "unrouted": 0.35292317496194636
+            }
+          ]
+        },
+        {
+          "seed": 44,
+          "kind": "triangle",
+          "seconds": 100,
+          "before": [
+            {
+              "entropy": 0.9975424280162961,
+              "agreement": 0.20477959751558508,
+              "correctMass": 0.13114332646658286,
+              "wrongMass": 0.04776541181391566,
+              "unrouted": 0.8210912617195085
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.6237044325010902,
+              "agreement": 0.501968692799128,
+              "correctMass": 0.729674005215292,
+              "wrongMass": 0.0034571650963220635,
+              "unrouted": 0.2668688296883822
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "adaptive": true,
+      "regime": "alternating",
+      "summary": {
+        "entropy": {
+          "before": 0.997527,
+          "after": 0.98191
+        },
+        "agreement": {
+          "before": 0.204348,
+          "after": 0.215154
+        },
+        "correctMass": {
+          "before": 0.101709,
+          "after": 0.193665
+        },
+        "wrongMass": {
+          "before": 0.060473,
+          "after": 0.120024
+        },
+        "unrouted": {
+          "before": 0.837818,
+          "after": 0.68631
+        }
+      },
+      "details": [
+        {
+          "seed": 42,
+          "kind": "both",
+          "seconds": 200,
+          "before": [
+            {
+              "entropy": 0.9975398876138679,
+              "agreement": 0.2038861035791711,
+              "correctMass": 0.07359640822706975,
+              "wrongMass": 0.07289276569138589,
+              "unrouted": 0.853510826081541
+            },
+            {
+              "entropy": 0.9975257189168877,
+              "agreement": 0.2049079651689535,
+              "correctMass": 0.12900601649835744,
+              "wrongMass": 0.04827941520320506,
+              "unrouted": 0.8227145682984356
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9813846413501239,
+              "agreement": 0.214962555499792,
+              "correctMass": 0.15864044305584515,
+              "wrongMass": 0.14722115669056954,
+              "unrouted": 0.694138400253585
+            },
+            {
+              "entropy": 0.9817622545805738,
+              "agreement": 0.2157853300021603,
+              "correctMass": 0.23735619456357732,
+              "wrongMass": 0.1000229447711513,
+              "unrouted": 0.6626208606652741
+            }
+          ]
+        },
+        {
+          "seed": 43,
+          "kind": "both",
+          "seconds": 200,
+          "before": [
+            {
+              "entropy": 0.9975025786726303,
+              "agreement": 0.20386374223844886,
+              "correctMass": 0.07386671736293637,
+              "wrongMass": 0.07235680335548071,
+              "unrouted": 0.8537764792815754
+            },
+            {
+              "entropy": 0.9974967729754651,
+              "agreement": 0.20485353878069965,
+              "correctMass": 0.12976553531276766,
+              "wrongMass": 0.048512991453656465,
+              "unrouted": 0.8217214732335822
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9810521942910193,
+              "agreement": 0.21531857357970305,
+              "correctMass": 0.15770027580803042,
+              "wrongMass": 0.14196314216188968,
+              "unrouted": 0.7003365820300731
+            },
+            {
+              "entropy": 0.9817832425448003,
+              "agreement": 0.2157431527963845,
+              "correctMass": 0.23033491365590042,
+              "wrongMass": 0.1002094239526524,
+              "unrouted": 0.6694556623914466
+            }
+          ]
+        },
+        {
+          "seed": 44,
+          "kind": "both",
+          "seconds": 200,
+          "before": [
+            {
+              "entropy": 0.9975540390801172,
+              "agreement": 0.20379736638854762,
+              "correctMass": 0.07287567636610753,
+              "wrongMass": 0.07303179848547701,
+              "unrouted": 0.8540925251484118
+            },
+            {
+              "entropy": 0.9975424280162961,
+              "agreement": 0.20477959751558508,
+              "correctMass": 0.13114332646658286,
+              "wrongMass": 0.04776541181391566,
+              "unrouted": 0.8210912617195085
+            }
+          ],
+          "after": [
+            {
+              "entropy": 0.9825270218069131,
+              "agreement": 0.2141958808070672,
+              "correctMass": 0.1508743011779696,
+              "wrongMass": 0.13613282077543062,
+              "unrouted": 0.7129928780466043
+            },
+            {
+              "entropy": 0.9829493289313536,
+              "agreement": 0.21491960555732373,
+              "correctMass": 0.2270853351588491,
+              "wrongMass": 0.09459660270286101,
+              "unrouted": 0.6783180621382849
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "highResolutionSmoke": "passed"
+}
