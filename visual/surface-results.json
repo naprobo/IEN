@@ -1,0 +1,975 @@
+{
+  "checks": "passed",
+  "resolution": 16,
+  "step": 0.2,
+  "seconds": 200,
+  "packets": 128,
+  "strength": 3,
+  "lateralFactor": 0.75,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "sequence": "circle A / triangle B, alternating every 2 seconds; evaluation on frozen unfiltered images; shifts +/-1 pixel not trained",
+  "fpsInvariant": [
+    2,
+    5,
+    20
+  ],
+  "groups": [
+    {
+      "mode": "core",
+      "before": {
+        "correctMass": 0.101709,
+        "wrongMass": 0.060473,
+        "margin": 0.041236,
+        "unrouted": 0.837818,
+        "entropy": 0.997527,
+        "agreement": 0.204348,
+        "lateralFlux": 0,
+        "downFlux": 0,
+        "correctOutput": 0.833333
+      },
+      "after": {
+        "correctMass": 0.193665,
+        "wrongMass": 0.120024,
+        "margin": 0.073641,
+        "unrouted": 0.68631,
+        "entropy": 0.98191,
+        "agreement": 0.215154,
+        "lateralFlux": 0,
+        "downFlux": 0,
+        "correctOutput": 1
+      },
+      "shifted": {
+        "correctMass": 0.197558,
+        "wrongMass": 0.123586,
+        "margin": 0.073972,
+        "unrouted": 0.678856,
+        "entropy": 0.981695,
+        "agreement": 0.215409,
+        "lateralFlux": 0,
+        "downFlux": 0,
+        "correctOutput": 0.875
+      },
+      "details": [
+        {
+          "seed": 42,
+          "before": [
+            {
+              "correctMass": 0.07359640822706975,
+              "wrongMass": 0.07289276569138589,
+              "margin": 0.0007036425356838627,
+              "unrouted": 0.853510826081541,
+              "entropy": 0.9975398876138679,
+              "agreement": 0.2038861035791711,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.12900601649835744,
+              "wrongMass": 0.04827941520320506,
+              "margin": 0.08072660129515238,
+              "unrouted": 0.8227145682984356,
+              "entropy": 0.9975257189168877,
+              "agreement": 0.2049079651689535,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.15864044305584515,
+              "wrongMass": 0.14722115669056954,
+              "margin": 0.011419286365275616,
+              "unrouted": 0.694138400253585,
+              "entropy": 0.9813846413501239,
+              "agreement": 0.214962555499792,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.23735619456357732,
+              "wrongMass": 0.1000229447711513,
+              "margin": 0.137333249792426,
+              "unrouted": 0.6626208606652741,
+              "entropy": 0.9817622545805738,
+              "agreement": 0.2157853300021603,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            }
+          ],
+          "surface": null,
+          "shifted": {
+            "correctMass": 0.201365,
+            "wrongMass": 0.127249,
+            "margin": 0.074116,
+            "unrouted": 0.671386,
+            "entropy": 0.981454,
+            "agreement": 0.215555,
+            "lateralFlux": 0,
+            "downFlux": 0,
+            "correctOutput": 0.875
+          }
+        },
+        {
+          "seed": 43,
+          "before": [
+            {
+              "correctMass": 0.07386671736293637,
+              "wrongMass": 0.07235680335548071,
+              "margin": 0.0015099140074556622,
+              "unrouted": 0.8537764792815754,
+              "entropy": 0.9975025786726303,
+              "agreement": 0.20386374223844886,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.12976553531276766,
+              "wrongMass": 0.048512991453656465,
+              "margin": 0.0812525438591112,
+              "unrouted": 0.8217214732335822,
+              "entropy": 0.9974967729754651,
+              "agreement": 0.20485353878069965,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.15770027580803042,
+              "wrongMass": 0.14196314216188968,
+              "margin": 0.01573713364614074,
+              "unrouted": 0.7003365820300731,
+              "entropy": 0.9810521942910193,
+              "agreement": 0.21531857357970305,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.23033491365590042,
+              "wrongMass": 0.1002094239526524,
+              "margin": 0.13012548970324803,
+              "unrouted": 0.6694556623914466,
+              "entropy": 0.9817832425448003,
+              "agreement": 0.2157431527963845,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            }
+          ],
+          "surface": null,
+          "shifted": {
+            "correctMass": 0.198043,
+            "wrongMass": 0.124518,
+            "margin": 0.073525,
+            "unrouted": 0.677439,
+            "entropy": 0.981198,
+            "agreement": 0.21579,
+            "lateralFlux": 0,
+            "downFlux": 0,
+            "correctOutput": 0.875
+          }
+        },
+        {
+          "seed": 44,
+          "before": [
+            {
+              "correctMass": 0.07287567636610753,
+              "wrongMass": 0.07303179848547701,
+              "margin": -0.00015612211936948117,
+              "unrouted": 0.8540925251484118,
+              "entropy": 0.9975540390801172,
+              "agreement": 0.20379736638854762,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 0
+            },
+            {
+              "correctMass": 0.13114332646658286,
+              "wrongMass": 0.04776541181391566,
+              "margin": 0.0833779146526672,
+              "unrouted": 0.8210912617195085,
+              "entropy": 0.9975424280162961,
+              "agreement": 0.20477959751558508,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.1508743011779696,
+              "wrongMass": 0.13613282077543062,
+              "margin": 0.014741480402538976,
+              "unrouted": 0.7129928780466043,
+              "entropy": 0.9825270218069131,
+              "agreement": 0.2141958808070672,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.2270853351588491,
+              "wrongMass": 0.09459660270286101,
+              "margin": 0.13248873245598808,
+              "unrouted": 0.6783180621382849,
+              "entropy": 0.9829493289313536,
+              "agreement": 0.21491960555732373,
+              "lateralFlux": 0,
+              "downFlux": 0,
+              "correctOutput": 1
+            }
+          ],
+          "surface": null,
+          "shifted": {
+            "correctMass": 0.193266,
+            "wrongMass": 0.118991,
+            "margin": 0.074275,
+            "unrouted": 0.687743,
+            "entropy": 0.982433,
+            "agreement": 0.214883,
+            "lateralFlux": 0,
+            "downFlux": 0,
+            "correctOutput": 0.875
+          }
+        }
+      ]
+    },
+    {
+      "mode": "vertical",
+      "before": {
+        "correctMass": 0.100183,
+        "wrongMass": 0.059566,
+        "margin": 0.040617,
+        "unrouted": 0.840251,
+        "entropy": 0.997527,
+        "agreement": 0.204348,
+        "lateralFlux": 0,
+        "downFlux": 0.985,
+        "correctOutput": 0.833333
+      },
+      "after": {
+        "correctMass": 0.193229,
+        "wrongMass": 0.117795,
+        "margin": 0.075434,
+        "unrouted": 0.688976,
+        "entropy": 0.981159,
+        "agreement": 0.215836,
+        "lateralFlux": 0,
+        "downFlux": 0.985,
+        "correctOutput": 1
+      },
+      "shifted": {
+        "correctMass": 0.19685,
+        "wrongMass": 0.121465,
+        "margin": 0.075385,
+        "unrouted": 0.681684,
+        "entropy": 0.980924,
+        "agreement": 0.216101,
+        "lateralFlux": 0,
+        "downFlux": 0.985,
+        "correctOutput": 0.875
+      },
+      "details": [
+        {
+          "seed": 42,
+          "before": [
+            {
+              "correctMass": 0.07249246210366404,
+              "wrongMass": 0.07179937420601494,
+              "margin": 0.0006930878976491028,
+              "unrouted": 0.8557081636903259,
+              "entropy": 0.9975398876138417,
+              "agreement": 0.20388610357916956,
+              "lateralFlux": 0,
+              "downFlux": 0.9849999999999993,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.12707092625088195,
+              "wrongMass": 0.04755522397515683,
+              "margin": 0.07951570227572513,
+              "unrouted": 0.8253738497739648,
+              "entropy": 0.9975257189168448,
+              "agreement": 0.20490796516895182,
+              "lateralFlux": 0,
+              "downFlux": 0.985000000000001,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.1637890008931963,
+              "wrongMass": 0.13796429332749557,
+              "margin": 0.02582470756570074,
+              "unrouted": 0.698246705779297,
+              "entropy": 0.9805399725322039,
+              "agreement": 0.21574977097533282,
+              "lateralFlux": 0,
+              "downFlux": 0.9849999999999993,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.23278344932562156,
+              "wrongMass": 0.10287175065687795,
+              "margin": 0.1299116986687436,
+              "unrouted": 0.6643448000175016,
+              "entropy": 0.9813643904759233,
+              "agreement": 0.21625456446885655,
+              "lateralFlux": 0,
+              "downFlux": 0.985000000000001,
+              "correctOutput": 1
+            }
+          ],
+          "surface": {
+            "changed": 0,
+            "delta": 0,
+            "positive": 0,
+            "negative": 0
+          },
+          "shifted": {
+            "correctMass": 0.201679,
+            "wrongMass": 0.124424,
+            "margin": 0.077255,
+            "unrouted": 0.673896,
+            "entropy": 0.980719,
+            "agreement": 0.216271,
+            "lateralFlux": 0,
+            "downFlux": 0.985,
+            "correctOutput": 0.875
+          }
+        },
+        {
+          "seed": 43,
+          "before": [
+            {
+              "correctMass": 0.07275871660249272,
+              "wrongMass": 0.0712714513051487,
+              "margin": 0.001487265297344026,
+              "unrouted": 0.8559698320923561,
+              "entropy": 0.9975025786726257,
+              "agreement": 0.20386374223845363,
+              "lateralFlux": 0,
+              "downFlux": 0.9849999999999993,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.12781905228307616,
+              "wrongMass": 0.04778529658185192,
+              "margin": 0.08003375570122424,
+              "unrouted": 0.824395651135075,
+              "entropy": 0.9974967729754614,
+              "agreement": 0.20485353878069804,
+              "lateralFlux": 0,
+              "downFlux": 0.985000000000001,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.14781154270240646,
+              "wrongMass": 0.14075090685263303,
+              "margin": 0.007060635849773428,
+              "unrouted": 0.7114375504449553,
+              "entropy": 0.9814571574981159,
+              "agreement": 0.21512504401724683,
+              "lateralFlux": 0,
+              "downFlux": 0.9849999999999993,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.23180982419570398,
+              "wrongMass": 0.09205272575257158,
+              "margin": 0.1397570984431324,
+              "unrouted": 0.6761374500517279,
+              "entropy": 0.9820064175951361,
+              "agreement": 0.21573729268817504,
+              "lateralFlux": 0,
+              "downFlux": 0.985000000000001,
+              "correctOutput": 1
+            }
+          ],
+          "surface": {
+            "changed": 0,
+            "delta": 0,
+            "positive": 0,
+            "negative": 0
+          },
+          "shifted": {
+            "correctMass": 0.193576,
+            "wrongMass": 0.119767,
+            "margin": 0.073809,
+            "unrouted": 0.686657,
+            "entropy": 0.981475,
+            "agreement": 0.215724,
+            "lateralFlux": 0,
+            "downFlux": 0.985,
+            "correctOutput": 0.875
+          }
+        },
+        {
+          "seed": 44,
+          "before": [
+            {
+              "correctMass": 0.07178254122061598,
+              "wrongMass": 0.07193632150819491,
+              "margin": -0.00015378028757893902,
+              "unrouted": 0.8562811372711944,
+              "entropy": 0.9975540390800923,
+              "agreement": 0.20379736638854756,
+              "lateralFlux": 0,
+              "downFlux": 0.9849999999999993,
+              "correctOutput": 0
+            },
+            {
+              "correctMass": 0.1291761765695841,
+              "wrongMass": 0.04704893063670683,
+              "margin": 0.08212724593287728,
+              "unrouted": 0.8237748927937139,
+              "entropy": 0.997542428016248,
+              "agreement": 0.20477959751557442,
+              "lateralFlux": 0,
+              "downFlux": 0.985000000000001,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.15638918535338273,
+              "wrongMass": 0.132575430495078,
+              "margin": 0.023813754858304725,
+              "unrouted": 0.7110353841515455,
+              "entropy": 0.9806102316741748,
+              "agreement": 0.2156455824917099,
+              "lateralFlux": 0,
+              "downFlux": 0.9849999999999993,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.22679007104051735,
+              "wrongMass": 0.10055378664280516,
+              "margin": 0.12623628439771217,
+              "unrouted": 0.6726561423166826,
+              "entropy": 0.9809786479500816,
+              "agreement": 0.21650429552782705,
+              "lateralFlux": 0,
+              "downFlux": 0.985000000000001,
+              "correctOutput": 1
+            }
+          ],
+          "surface": {
+            "changed": 0,
+            "delta": 0,
+            "positive": 0,
+            "negative": 0
+          },
+          "shifted": {
+            "correctMass": 0.195295,
+            "wrongMass": 0.120204,
+            "margin": 0.07509,
+            "unrouted": 0.684501,
+            "entropy": 0.98058,
+            "agreement": 0.216308,
+            "lateralFlux": 0,
+            "downFlux": 0.985,
+            "correctOutput": 0.875
+          }
+        }
+      ]
+    },
+    {
+      "mode": "gated",
+      "before": {
+        "correctMass": 0.094846,
+        "wrongMass": 0.055664,
+        "margin": 0.039181,
+        "unrouted": 0.84949,
+        "entropy": 0.99387,
+        "agreement": 0.20761,
+        "lateralFlux": 1.960502,
+        "downFlux": 0.955592,
+        "correctOutput": 0.666667
+      },
+      "after": {
+        "correctMass": 0.195279,
+        "wrongMass": 0.118723,
+        "margin": 0.076556,
+        "unrouted": 0.685998,
+        "entropy": 0.963691,
+        "agreement": 0.229817,
+        "lateralFlux": 0.81075,
+        "downFlux": 0.972839,
+        "correctOutput": 1
+      },
+      "shifted": {
+        "correctMass": 0.194545,
+        "wrongMass": 0.122555,
+        "margin": 0.071991,
+        "unrouted": 0.6829,
+        "entropy": 0.963887,
+        "agreement": 0.230258,
+        "lateralFlux": 0.783845,
+        "downFlux": 0.973242,
+        "correctOutput": 0.875
+      },
+      "details": [
+        {
+          "seed": 42,
+          "before": [
+            {
+              "correctMass": 0.06665731575747158,
+              "wrongMass": 0.06707354290737491,
+              "margin": -0.000416227149903331,
+              "unrouted": 0.8662691413351499,
+              "entropy": 0.9933454165171237,
+              "agreement": 0.20447771693613276,
+              "lateralFlux": 2.1617963033266663,
+              "downFlux": 0.9525730398404832,
+              "correctOutput": 0
+            },
+            {
+              "correctMass": 0.12120825297866462,
+              "wrongMass": 0.044613093829622745,
+              "margin": 0.07659515914904189,
+              "unrouted": 0.8341786531917137,
+              "entropy": 0.9937483835644647,
+              "agreement": 0.2114097484487504,
+              "lateralFlux": 1.553623627014667,
+              "downFlux": 0.961695645498403,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.15384217562174934,
+              "wrongMass": 0.14095398173277107,
+              "margin": 0.012888193888978272,
+              "unrouted": 0.7052038426454798,
+              "entropy": 0.962848242059558,
+              "agreement": 0.22853153205369567,
+              "lateralFlux": 0.8454197105516343,
+              "downFlux": 0.9723187043417008,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.22873703911275473,
+              "wrongMass": 0.0958794467905653,
+              "margin": 0.1328575923221894,
+              "unrouted": 0.675383514096669,
+              "entropy": 0.9645446122500144,
+              "agreement": 0.23198160660136644,
+              "lateralFlux": 0.6755505395387918,
+              "downFlux": 0.9748667419069135,
+              "correctOutput": 1
+            }
+          ],
+          "surface": {
+            "changed": 324,
+            "delta": 162.8508212209921,
+            "positive": 161.7066201391257,
+            "negative": 1.1442010818663453
+          },
+          "shifted": {
+            "correctMass": 0.19108,
+            "wrongMass": 0.121338,
+            "margin": 0.069742,
+            "unrouted": 0.687581,
+            "entropy": 0.964317,
+            "agreement": 0.230216,
+            "lateralFlux": 0.773148,
+            "downFlux": 0.973403,
+            "correctOutput": 0.875
+          }
+        },
+        {
+          "seed": 43,
+          "before": [
+            {
+              "correctMass": 0.06684101266036871,
+              "wrongMass": 0.06734850193531365,
+              "margin": -0.0005074892749449417,
+              "unrouted": 0.8658104854043196,
+              "entropy": 0.9935478565632473,
+              "agreement": 0.20418568121386396,
+              "lateralFlux": 2.263279405564243,
+              "downFlux": 0.9510507894125443,
+              "correctOutput": 0
+            },
+            {
+              "correctMass": 0.12227652601280263,
+              "wrongMass": 0.044595921506802624,
+              "margin": 0.077680604506,
+              "unrouted": 0.8331275524803881,
+              "entropy": 0.9941121129805036,
+              "agreement": 0.2109682536346962,
+              "lateralFlux": 1.6442211625368568,
+              "downFlux": 0.9603366818723107,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.1609596364444054,
+              "wrongMass": 0.13641258900036482,
+              "margin": 0.02454704744404057,
+              "unrouted": 0.7026277745552295,
+              "entropy": 0.9627867741262739,
+              "agreement": 0.22835696780126127,
+              "lateralFlux": 0.8413227263972992,
+              "downFlux": 0.9723801591030214,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.23042339965237948,
+              "wrongMass": 0.09980422071958155,
+              "margin": 0.13061917893279795,
+              "unrouted": 0.6697723796280256,
+              "entropy": 0.9642243428150078,
+              "agreement": 0.2314892882160815,
+              "lateralFlux": 0.696142559696641,
+              "downFlux": 0.9745578616045377,
+              "correctOutput": 1
+            }
+          ],
+          "surface": {
+            "changed": 335,
+            "delta": 152.24545302663665,
+            "positive": 151.62490271230484,
+            "negative": 0.6205503143317881
+          },
+          "shifted": {
+            "correctMass": 0.194374,
+            "wrongMass": 0.121618,
+            "margin": 0.072756,
+            "unrouted": 0.684008,
+            "entropy": 0.963484,
+            "agreement": 0.230686,
+            "lateralFlux": 0.738181,
+            "downFlux": 0.973927,
+            "correctOutput": 0.875
+          }
+        },
+        {
+          "seed": 44,
+          "before": [
+            {
+              "correctMass": 0.0678808926180698,
+              "wrongMass": 0.06730769184946135,
+              "margin": 0.0005732007686084506,
+              "unrouted": 0.8648114155324618,
+              "entropy": 0.993911427972812,
+              "agreement": 0.20387355203396415,
+              "lateralFlux": 2.410150269823255,
+              "downFlux": 0.9488476957161488,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.12420963644136435,
+              "wrongMass": 0.04304592400325006,
+              "margin": 0.0811637124381143,
+              "unrouted": 0.8327444395553769,
+              "entropy": 0.9945528061869925,
+              "agreement": 0.21074677060216285,
+              "lateralFlux": 1.729941600875614,
+              "downFlux": 0.9590508718262403,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.16099092260598166,
+              "wrongMass": 0.13943320971077097,
+              "margin": 0.02155771289521069,
+              "unrouted": 0.699575867683242,
+              "entropy": 0.9635062074982278,
+              "agreement": 0.2273923265566603,
+              "lateralFlux": 1.0556347510552955,
+              "downFlux": 0.9691654785657013,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.2367204280224931,
+              "wrongMass": 0.09985515463928524,
+              "margin": 0.13686527338320786,
+              "unrouted": 0.6634244173382091,
+              "entropy": 0.9642383995851731,
+              "agreement": 0.2311485372636997,
+              "lateralFlux": 0.7504315562946091,
+              "downFlux": 0.9737435266545912,
+              "correctOutput": 1
+            }
+          ],
+          "surface": {
+            "changed": 337,
+            "delta": 168.96303018576467,
+            "positive": 168.3200056080482,
+            "negative": 0.6430245777164729
+          },
+          "shifted": {
+            "correctMass": 0.198182,
+            "wrongMass": 0.124708,
+            "margin": 0.073474,
+            "unrouted": 0.67711,
+            "entropy": 0.963859,
+            "agreement": 0.229873,
+            "lateralFlux": 0.840205,
+            "downFlux": 0.972397,
+            "correctOutput": 0.875
+          }
+        }
+      ]
+    },
+    {
+      "mode": "ungated",
+      "before": {
+        "correctMass": 0.104608,
+        "wrongMass": 0.06364,
+        "margin": 0.040967,
+        "unrouted": 0.831752,
+        "entropy": 0.993432,
+        "agreement": 0.193452,
+        "lateralFlux": 3.743642,
+        "downFlux": 0.928838,
+        "correctOutput": 0.666667
+      },
+      "after": {
+        "correctMass": 0.197924,
+        "wrongMass": 0.122214,
+        "margin": 0.07571,
+        "unrouted": 0.679861,
+        "entropy": 0.967264,
+        "agreement": 0.216386,
+        "lateralFlux": 1.947751,
+        "downFlux": 0.955784,
+        "correctOutput": 1
+      },
+      "shifted": {
+        "correctMass": 0.199867,
+        "wrongMass": 0.12579,
+        "margin": 0.074076,
+        "unrouted": 0.674343,
+        "entropy": 0.966529,
+        "agreement": 0.217555,
+        "lateralFlux": 1.856898,
+        "downFlux": 0.957147,
+        "correctOutput": 0.875
+      },
+      "details": [
+        {
+          "seed": 42,
+          "before": [
+            {
+              "correctMass": 0.0755615219624192,
+              "wrongMass": 0.07658023876202641,
+              "margin": -0.0010187167996072027,
+              "unrouted": 0.8478582392755544,
+              "entropy": 0.9932929027745121,
+              "agreement": 0.19353213603900443,
+              "lateralFlux": 3.632371282294456,
+              "downFlux": 0.9305093339829515,
+              "correctOutput": 0
+            },
+            {
+              "correctMass": 0.13130636021533726,
+              "wrongMass": 0.04988777314389261,
+              "margin": 0.08141858707144464,
+              "unrouted": 0.8188058666407616,
+              "entropy": 0.9930614766585515,
+              "agreement": 0.1946623290057526,
+              "lateralFlux": 3.536843657311667,
+              "downFlux": 0.9319428995196183,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.15087770847079038,
+              "wrongMass": 0.14352600289210662,
+              "margin": 0.007351705578683754,
+              "unrouted": 0.7055962886371123,
+              "entropy": 0.9693426015744097,
+              "agreement": 0.21384135868663423,
+              "lateralFlux": 2.1020334254876967,
+              "downFlux": 0.9534694947565392,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.2362161427213539,
+              "wrongMass": 0.09588212162276932,
+              "margin": 0.1403340210985846,
+              "unrouted": 0.6679017356558914,
+              "entropy": 0.9661788097488113,
+              "agreement": 0.21832558063775206,
+              "lateralFlux": 1.7991622736047646,
+              "downFlux": 0.9580125632532163,
+              "correctOutput": 1
+            }
+          ],
+          "surface": {
+            "changed": 1718,
+            "delta": 590.1267135142137,
+            "positive": 586.744895409743,
+            "negative": 3.3818181044700935
+          },
+          "shifted": {
+            "correctMass": 0.195989,
+            "wrongMass": 0.123218,
+            "margin": 0.072771,
+            "unrouted": 0.680792,
+            "entropy": 0.967243,
+            "agreement": 0.216955,
+            "lateralFlux": 1.873871,
+            "downFlux": 0.956892,
+            "correctOutput": 0.875
+          }
+        },
+        {
+          "seed": 43,
+          "before": [
+            {
+              "correctMass": 0.07843036774594965,
+              "wrongMass": 0.07527861433117852,
+              "margin": 0.0031517534147711274,
+              "unrouted": 0.8462910179228741,
+              "entropy": 0.993478137716473,
+              "agreement": 0.19294814034825,
+              "lateralFlux": 3.7905387312717913,
+              "downFlux": 0.928134332416122,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.1318294355031323,
+              "wrongMass": 0.05186525064602122,
+              "margin": 0.0799641848571111,
+              "unrouted": 0.8163053138508443,
+              "entropy": 0.9933937473703277,
+              "agreement": 0.19379770010377326,
+              "lateralFlux": 3.7346763924280997,
+              "downFlux": 0.928972473162724,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.1624878767743799,
+              "wrongMass": 0.1453818752207566,
+              "margin": 0.017106001553623296,
+              "unrouted": 0.6921302480048811,
+              "entropy": 0.9669410145891352,
+              "agreement": 0.21598476591525892,
+              "lateralFlux": 2.0208053662105407,
+              "downFlux": 0.9546879155846633,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.23682170347241557,
+              "wrongMass": 0.10419468690841954,
+              "margin": 0.13262701656399603,
+              "unrouted": 0.6589836096191632,
+              "entropy": 0.9662101570693061,
+              "agreement": 0.21753918277837184,
+              "lateralFlux": 1.960237992202941,
+              "downFlux": 0.9555964270022917,
+              "correctOutput": 1
+            }
+          ],
+          "surface": {
+            "changed": 1689,
+            "delta": 612.4292662440647,
+            "positive": 608.6714121402695,
+            "negative": 3.757854103795164
+          },
+          "shifted": {
+            "correctMass": 0.201817,
+            "wrongMass": 0.128321,
+            "margin": 0.073496,
+            "unrouted": 0.669862,
+            "entropy": 0.9656,
+            "agreement": 0.218253,
+            "lateralFlux": 1.87781,
+            "downFlux": 0.956833,
+            "correctOutput": 0.875
+          }
+        },
+        {
+          "seed": 44,
+          "before": [
+            {
+              "correctMass": 0.07668832180688293,
+              "wrongMass": 0.07761463874051414,
+              "margin": -0.0009263169336312105,
+              "unrouted": 0.8456970394526058,
+              "entropy": 0.9937939137568682,
+              "agreement": 0.1923150601697579,
+              "lateralFlux": 3.9469799869449105,
+              "downFlux": 0.9257864100566141,
+              "correctOutput": 0
+            },
+            {
+              "correctMass": 0.13382965963172133,
+              "wrongMass": 0.050614776403325,
+              "margin": 0.08321488322839633,
+              "unrouted": 0.8155555639649403,
+              "entropy": 0.99357261695844,
+              "agreement": 0.19345480765421505,
+              "lateralFlux": 3.8204446558791183,
+              "downFlux": 0.9276853507810197,
+              "correctOutput": 1
+            }
+          ],
+          "after": [
+            {
+              "correctMass": 0.16771816740702652,
+              "wrongMass": 0.140925627451363,
+              "margin": 0.026792539955663525,
+              "unrouted": 0.6913562051416035,
+              "entropy": 0.9679759185129561,
+              "agreement": 0.21524570957746755,
+              "lateralFlux": 1.965450829434695,
+              "downFlux": 0.9555182337784361,
+              "correctOutput": 1
+            },
+            {
+              "correctMass": 0.23342509601815453,
+              "wrongMass": 0.10337625418990357,
+              "margin": 0.13004884182825097,
+              "unrouted": 0.6631986497919351,
+              "entropy": 0.9669335800371731,
+              "agreement": 0.21737856453206836,
+              "lateralFlux": 1.8388173362798217,
+              "downFlux": 0.9574177372687921,
+              "correctOutput": 1
+            }
+          ],
+          "surface": {
+            "changed": 1686,
+            "delta": 529.7740140125816,
+            "positive": 526.6354063248383,
+            "negative": 3.1386076877431117
+          },
+          "shifted": {
+            "correctMass": 0.201794,
+            "wrongMass": 0.125832,
+            "margin": 0.075962,
+            "unrouted": 0.672374,
+            "entropy": 0.966743,
+            "agreement": 0.217458,
+            "lateralFlux": 1.819012,
+            "downFlux": 0.957715,
+            "correctOutput": 0.875
+          }
+        }
+      ]
+    }
+  ]
+}
