@@ -1,0 +1,237 @@
+{
+  "seeds": 32,
+  "stepsPerSeed": 1200,
+  "probesPerCondition": 400,
+  "mean": {
+    "before": 0.5014843750000001,
+    "after": 0.679921875,
+    "scrambled": 0.5028906249999999,
+    "flow": 0.500234375
+  },
+  "perSeed": [
+    {
+      "seed": 1,
+      "before": 0.32,
+      "after": 0.68,
+      "scrambled": 0.2675,
+      "flow": 0.325
+    },
+    {
+      "seed": 2,
+      "before": 0.65,
+      "after": 0.8675,
+      "scrambled": 0.615,
+      "flow": 0.6425
+    },
+    {
+      "seed": 3,
+      "before": 0.3425,
+      "after": 0.715,
+      "scrambled": 0.3575,
+      "flow": 0.3525
+    },
+    {
+      "seed": 4,
+      "before": 0.66,
+      "after": 0.81,
+      "scrambled": 0.71,
+      "flow": 0.6775
+    },
+    {
+      "seed": 5,
+      "before": 0.34,
+      "after": 0.4625,
+      "scrambled": 0.3725,
+      "flow": 0.3425
+    },
+    {
+      "seed": 6,
+      "before": 0.715,
+      "after": 0.8625,
+      "scrambled": 0.6725,
+      "flow": 0.69
+    },
+    {
+      "seed": 7,
+      "before": 0.335,
+      "after": 0.6175,
+      "scrambled": 0.38,
+      "flow": 0.3375
+    },
+    {
+      "seed": 8,
+      "before": 0.6275,
+      "after": 0.825,
+      "scrambled": 0.695,
+      "flow": 0.6325
+    },
+    {
+      "seed": 9,
+      "before": 0.3125,
+      "after": 0.49,
+      "scrambled": 0.2125,
+      "flow": 0.32
+    },
+    {
+      "seed": 10,
+      "before": 0.6425,
+      "after": 0.775,
+      "scrambled": 0.6375,
+      "flow": 0.6275
+    },
+    {
+      "seed": 11,
+      "before": 0.3475,
+      "after": 0.475,
+      "scrambled": 0.325,
+      "flow": 0.34
+    },
+    {
+      "seed": 12,
+      "before": 0.6625,
+      "after": 0.8375,
+      "scrambled": 0.68,
+      "flow": 0.665
+    },
+    {
+      "seed": 13,
+      "before": 0.3675,
+      "after": 0.59,
+      "scrambled": 0.355,
+      "flow": 0.345
+    },
+    {
+      "seed": 14,
+      "before": 0.6275,
+      "after": 0.8175,
+      "scrambled": 0.625,
+      "flow": 0.635
+    },
+    {
+      "seed": 15,
+      "before": 0.4,
+      "after": 0.52,
+      "scrambled": 0.385,
+      "flow": 0.3875
+    },
+    {
+      "seed": 16,
+      "before": 0.6925,
+      "after": 0.835,
+      "scrambled": 0.705,
+      "flow": 0.6725
+    },
+    {
+      "seed": 17,
+      "before": 0.3175,
+      "after": 0.5775,
+      "scrambled": 0.335,
+      "flow": 0.3075
+    },
+    {
+      "seed": 18,
+      "before": 0.6575,
+      "after": 0.7925,
+      "scrambled": 0.67,
+      "flow": 0.6525
+    },
+    {
+      "seed": 19,
+      "before": 0.335,
+      "after": 0.4975,
+      "scrambled": 0.36,
+      "flow": 0.355
+    },
+    {
+      "seed": 20,
+      "before": 0.65,
+      "after": 0.8525,
+      "scrambled": 0.59,
+      "flow": 0.6275
+    },
+    {
+      "seed": 21,
+      "before": 0.3575,
+      "after": 0.465,
+      "scrambled": 0.42,
+      "flow": 0.3575
+    },
+    {
+      "seed": 22,
+      "before": 0.6125,
+      "after": 0.825,
+      "scrambled": 0.645,
+      "flow": 0.63
+    },
+    {
+      "seed": 23,
+      "before": 0.355,
+      "after": 0.49,
+      "scrambled": 0.3825,
+      "flow": 0.36
+    },
+    {
+      "seed": 24,
+      "before": 0.6825,
+      "after": 0.8725,
+      "scrambled": 0.6975,
+      "flow": 0.6775
+    },
+    {
+      "seed": 25,
+      "before": 0.35,
+      "after": 0.475,
+      "scrambled": 0.27,
+      "flow": 0.3575
+    },
+    {
+      "seed": 26,
+      "before": 0.675,
+      "after": 0.86,
+      "scrambled": 0.6325,
+      "flow": 0.6575
+    },
+    {
+      "seed": 27,
+      "before": 0.385,
+      "after": 0.4625,
+      "scrambled": 0.36,
+      "flow": 0.3825
+    },
+    {
+      "seed": 28,
+      "before": 0.6775,
+      "after": 0.845,
+      "scrambled": 0.65,
+      "flow": 0.6675
+    },
+    {
+      "seed": 29,
+      "before": 0.36,
+      "after": 0.4875,
+      "scrambled": 0.43,
+      "flow": 0.3675
+    },
+    {
+      "seed": 30,
+      "before": 0.655,
+      "after": 0.7825,
+      "scrambled": 0.6425,
+      "flow": 0.6525
+    },
+    {
+      "seed": 31,
+      "before": 0.2875,
+      "after": 0.41,
+      "scrambled": 0.3325,
+      "flow": 0.3075
+    },
+    {
+      "seed": 32,
+      "before": 0.6475,
+      "after": 0.8825,
+      "scrambled": 0.68,
+      "flow": 0.655
+    }
+  ]
+}
