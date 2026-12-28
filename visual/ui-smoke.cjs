@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const IEN3=require('./engine.js'),documentElements={};
 const ctx=new Proxy({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),getImageData:()=>({data:new Uint8ClampedArray(16*16*4)})},{get:(o,k)=>o[k]||(()=>{}),set:(o,k,v)=>(o[k]=v,true)});
-const defaults={seed:'42',sourceMode:'bars',pattern:'0',mapping:'0',feedbackMode:'none',learnMode:'value',yaw:'-35',pitch:'27',zoom:'100',slice:'15',view:'learned'};
+const defaults={resolution:'16',packets:'128',seed:'42',sourceMode:'bars',pattern:'0',mapping:'0',feedbackMode:'none',learnMode:'value',yaw:'-35',pitch:'27',zoom:'100',slice:'15',view:'learned'};
 const el=k=>documentElements[k]??=( {value:defaults[k]||'',checked:k==='traces',dataset:{},style:{},options:[{},{}],width:k==='cube'?820:160,height:k==='cube'?540:160,getContext:()=>ctx,setPointerCapture:()=>{},click:()=>{},textContent:'',innerHTML:''});
 const sandbox={IEN3,document:{getElementById:el,createElement:()=>el('download'),querySelectorAll:()=>Object.values(documentElements)},window:{addEventListener:()=>{}},navigator:{},console,Float32Array,Uint8ClampedArray,setTimeout,clearTimeout,setInterval,clearInterval,Blob,URL};
 vm.createContext(sandbox);vm.runInContext(fs.readFileSync(__dirname+'/app.js','utf8'),sandbox);
@@ -12,4 +12,5 @@ el('sourceMode').value='shapes';el('sourceMode').onchange();el('pattern').value=
 el('evaluate').onclick();assert(el('results').innerHTML.includes('训练后'));
 el('reset').onclick();assert.equal(el('frames').textContent,0);
 el('sourceMode').value='camera';el('sourceMode').onchange();el('step').onclick();assert(el('status').textContent.includes('摄像头'));
+el('sourceMode').value='faces';el('sourceMode').onchange();el('resolution').value='200';el('resolution').onchange();assert.equal(el('pixels').width,200);assert.equal(el('packets').value,'1024');el('step').onclick();assert.equal(el('frames').textContent,1);
 console.log('UI smoke passed (mock DOM/canvas; no real camera/layout verification)');
