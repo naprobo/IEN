@@ -1,0 +1,40 @@
+{
+  "checks": "passed",
+  "resolution": 16,
+  "packets": 128,
+  "seed": 42,
+  "routingSeed": 123,
+  "sequence": "smile/frown alternating every 2 seconds, aligned sample times",
+  "identicalFinalWeights": true,
+  "rows": [
+    {
+      "fps": 2,
+      "seconds": 20,
+      "ticks": 100,
+      "written": 4.441611799,
+      "change": 6.639300117
+    },
+    {
+      "fps": 5,
+      "seconds": 20,
+      "ticks": 100,
+      "written": 4.441611799,
+      "change": 6.639300117
+    },
+    {
+      "fps": 10,
+      "seconds": 20,
+      "ticks": 100,
+      "written": 4.441611799,
+      "change": 6.639300117
+    },
+    {
+      "fps": 20,
+      "seconds": 20,
+      "ticks": 100,
+      "written": 4.441611799,
+      "change": 6.639300117
+    }
+  ],
+  "highResolutionSmoke": "200 x 200 passed"
+}
